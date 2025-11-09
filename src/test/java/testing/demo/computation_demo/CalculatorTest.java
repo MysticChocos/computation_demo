@@ -66,12 +66,31 @@ public class CalculatorTest {
 	@DisplayName("Multiply two numbers")
 	@CsvFileSource(resources = "/data/mulitply.csv")
 	public void multiplyTwoNumbers(int a, int b, int expected) {
+		int result = calculator.multiple(a, b);
 		
+		assertEquals(expected, result);
 	}
 	@Test
 	public void divideByZero() {
 		assertThrows(IllegalArgumentException.class, () -> calculator.divide(10, 0));
 	}
+	
+	@ParameterizedTest(name = "{0} / {1} = {2}")
+	@DisplayName("Divide two numbers")
+	@CsvSource({
+		"100, 10, 10",
+		"100, -2, -50",
+		"2, 2, 1",
+		"0, 10, 0"
+		
+	})
+	
+	public void divideByNums(int a, int b, int expected) {
+		int result = calculator.divide(a, b);
+		
+		assertEquals(expected, result);
+	}
+	
 	
 	
 	@AfterEach
